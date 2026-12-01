@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shadrack Gichana Nyamweya | ICT Graduate and Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#10253B; --muted:#4A5E73; --line:#C9D4DF;
+  --signal:#1D5FD1; --pulse:#C98A00; --on-signal:#FFFFFF;
+  --head:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;
+  --body:"Public Sans","Segoe UI",Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0C1826;--surface:#132437;--ink:#E8EEF5;--muted:#A3B4C6;--line:#27405A;--signal:#6EA3FF;--pulse:#F0B63A;--on-signal:#0C1826}
+}
+:root[data-theme="dark"]{--bg:#0C1826;--surface:#132437;--ink:#E8EEF5;--muted:#A3B4C6;--line:#27405A;--signal:#6EA3FF;--pulse:#F0B63A;--on-signal:#0C1826}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+a{color:var(--signal);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--pulse);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
+nav{display:flex;gap:1.25rem;flex-wrap:wrap;padding:1rem 0;font-weight:500;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--signal)}
+nav .me{margin-right:auto;font-family:var(--head);font-weight:700}
+.hero{padding:3.5rem 0 2.5rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:700;letter-spacing:-.02em;max-width:16ch}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:60ch;margin:1.25rem 0 1.5rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--signal)}
+.btn.pri{background:var(--signal);color:var(--on-signal)}
+.btn.sec{color:var(--signal)}
+.diagram{margin:2.5rem 0 0;border-top:1px solid var(--line);padding-top:1.25rem}
+.diagram figcaption{color:var(--muted);font-size:.92rem;margin-top:.6rem;max-width:70ch}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:640px;width:100%;height:auto;display:block}
+svg text{font-family:var(--body);fill:var(--ink);font-size:14px}
+svg .box{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+svg .core{fill:var(--signal);stroke:none}
+svg .core-t{fill:var(--on-signal);font-weight:600}
+svg .wire{stroke:var(--signal);stroke-width:2;fill:none}
+svg .dash{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+svg .dot{fill:var(--pulse)}
+svg .small{font-size:12px;fill:var(--muted)}
+section{padding:2.75rem 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:1.75rem;margin-bottom:1.25rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.about p{margin:0 0 1rem;max-width:62ch}
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:2rem;margin-bottom:2.5rem}
+.project h3{font-size:1.4rem;margin-bottom:.4rem}
+.meta{color:var(--muted);font-size:.95rem;margin:0 0 .75rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:.75rem 0 0;list-style:none}
+.tags li{font-size:.85rem;padding:.15rem .6rem;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+ul.fix{margin:0;padding-left:1.1rem}
+ul.fix li{margin-bottom:.6rem}
+ul.fix strong{font-weight:600}
+.concept{border-left:3px solid var(--pulse);padding-left:1rem;max-width:62ch}
+.tl{list-style:none;margin:0;padding:0 0 0 1.25rem;border-left:2px solid var(--line)}
+.tl li{position:relative;margin-bottom:1.75rem;padding-left:.5rem}
+.tl li::before{content:"";position:absolute;left:-1.7rem;top:.55rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--pulse)}
+.tl h3{font-size:1.1rem}
+.tl .when{color:var(--muted);font-size:.92rem;margin:.1rem 0 .4rem}
+.tl p{margin:0;max-width:60ch}
+.skills dt{font-family:var(--head);font-weight:700;margin-top:1rem}
+.skills dd{margin:.15rem 0 0;color:var(--muted)}
+.contact p{max-width:55ch}
+.contact ul{list-style:none;padding:0;margin:1rem 0 0}
+.contact li{margin-bottom:.4rem}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2rem;color:var(--muted);font-size:.9rem}
+@media (max-width:760px){.cols,.project{grid-template-columns:1fr}.hero{padding-top:2.5rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main">
+    <span class="me">Shadrack Nyamweya</span>
+    <a href="#projects">Projects</a>
+    <a href="#background">Background</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header class="hero">
+    <h1>I build connected systems, from the network to the app.</h1>
+    <p class="lead">ICT graduate and full-stack developer with a CCNA. I build mobile apps, web dashboards and APIs, and I like tracing a fault through every layer until it is fixed.</p>
+    <div class="btns">
+      <a class="btn pri" href="#projects">See my project</a>
+      <a class="btn sec" href="mailto:shadracnyamweya@gmail.com">Email me</a>
+    </div>
+
+    <figure class="diagram">
+      <div class="scroll">
+      <svg viewBox="0 0 760 250" role="img" aria-labelledby="dt dd">
+        <title id="dt">MindfulTech architecture</title>
+        <desc id="dd">The mobile app, web dashboard and Chrome extension all talk to a Node.js and Express API secured with JWT. The API connects to MongoDB Atlas, an AI analysis service and an email service, and is hosted on Render.</desc>
+        <rect class="box" x="10" y="20" width="170" height="52" rx="8"/><text x="95" y="51" text-anchor="middle">Mobile app (React Native)</text>
+        <rect class="box" x="10" y="98" width="170" height="52" rx="8"/><text x="95" y="129" text-anchor="middle">Web dashboard (React)</text>
+        <rect class="box" x="10" y="176" width="170" height="52" rx="8"/><text x="95" y="207" text-anchor="middle">Chrome extension</text>
+        <path class="wire" d="M180 46 H260 V124 H290"/><path class="wire" d="M180 124 H290"/><path class="wire" d="M180 202 H260 V124"/>
+        <rect class="core" x="290" y="84" width="170" height="80" rx="10"/>
+        <text class="core-t" x="375" y="118" text-anchor="middle">Node.js + Express API</text>
+        <text class="core-t" x="375" y="140" text-anchor="middle" style="font-weight:400;font-size:12px">JWT authentication</text>
+        <path class="wire" d="M460 124 H500 V46 H540"/><path class="wire" d="M460 124 H540"/><path class="wire" d="M460 124 H500 V202 H540"/>
+        <rect class="box" x="540" y="20" width="200" height="52" rx="8"/><text x="640" y="51" text-anchor="middle">MongoDB Atlas</text>
+        <rect class="box" x="540" y="98" width="200" height="52" rx="8"/><text x="640" y="129" text-anchor="middle">AI content analysis</text>
+        <rect class="box" x="540" y="176" width="200" height="52" rx="8"/><text x="640" y="207" text-anchor="middle">Email (Gmail SMTP)</text>
+        <path class="dash" d="M290 240 H460"/><text class="small" x="375" y="248" text-anchor="middle">Hosted on Render</text>
+        <circle class="dot" cx="260" cy="124" r="5"/><circle class="dot" cx="500" cy="124" r="5"/>
+      </svg>
+      </div>
+      <figcaption>The architecture of MindfulTech, my final-year project. Three clients share one secured API.</figcaption>
+    </figure>
+  </header>
+</div>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <article class="project">
+      <div>
+        <h3>MindfulTech</h3>
+        <p class="meta">Final-year project. Digital wellness and parental safety platform.</p>
+        <p>A system that helps families manage healthy technology use and keep young people safer online. I designed and built every part of it.</p>
+        <p><a href="https://github.com/mindfultech001/MINDFULTECH">View the code on GitHub</a></p>
+        <ul class="tags"><li>React Native</li><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB Atlas</li><li>JWT</li><li>Chrome Extensions API</li><li>Groq API</li><li>Render</li></ul>
+      </div>
+      <div>
+        <h3 style="font-size:1.1rem;margin-bottom:.75rem">Problems I solved</h3>
+        <ul class="fix">
+          <li><strong>Silent data loss.</strong> The Chrome extension read its token from <code>chrome.storage.local</code> while the web app saved it in <code>localStorage</code>. The lookup returned nothing and blocked uploads without any error. I traced it and added explicit logging at each step.</li>
+          <li><strong>Database connectivity.</strong> Restored the connection to MongoDB Atlas by provisioning a new cluster.</li>
+          <li><strong>Email delivery.</strong> Fixed Gmail SMTP failures caused by IPv6 connectivity.</li>
+          <li><strong>Hosting migration.</strong> Moved the backend from Railway to Render and fixed the ES module configuration, a diverged Git remote and missing route files.</li>
+          <li><strong>Model deprecation.</strong> Moved the AI analysis to a current Llama 4 Scout vision model after the old one was retired.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="concept">
+      <h3 style="font-size:1.15rem">Pulse (concept)</h3>
+      <p class="meta">Personal idea, not yet built.</p>
+      <p>A social messenger for Android that brings Telegram-style messaging, WhatsApp-style chats and short-form video into one app.</p>
+    </article>
+  </div>
+</section>
+
+<section id="background">
+  <div class="wrap cols">
+    <div>
+      <h2 style="margin-bottom:1.25rem">Experience</h2>
+      <ol class="tl">
+        <li>
+          <h3>ICT Attachment Student</h3>
+          <p class="when">Kenya National Library Service, Nakuru Branch. April to July 2026</p>
+          <p>Supported staff and users with day-to-day ICT tasks, computer operations, troubleshooting and technical support in an institutional setting.</p>
+        </li>
+      </ol>
+      <h2 style="margin:2rem 0 1.25rem">Certification</h2>
+      <ol class="tl">
+        <li>
+          <h3>Cisco Certified Network Associate (CCNA)</h3>
+          <p class="when">Cisco Networking Academy</p>
+          <p>Network configuration, routing, switching and troubleshooting.</p>
+        </li>
+      </ol>
+    </div>
+    <div>
+      <h2 style="margin-bottom:1.25rem">Education</h2>
+      <ol class="tl">
+        <li>
+          <h3>BSc Information and Communication Technology</h3>
+          <p class="when">Laikipia University. September 2022 to June 2026</p>
+          <p>Final-year project: MindfulTech. Member of the Computing and Innovation Society of Laikipia University (CISLU).</p>
+        </li>
+      </ol>
+      <div class="about" style="margin-top:2rem">
+        <h2 style="margin-bottom:1rem">About me</h2>
+        <p>I enjoy work where a small detail decides whether a system works. Building MindfulTech taught me to check every layer, from the client to the network to the server and the database, rather than guess.</p>
+        <p>I am looking for an ICT, networking or software role where I can contribute and keep learning, with a growing interest in cybersecurity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <dl class="skills cols" style="margin:0">
+      <div>
+        <dt>Networking and ICT support</dt><dd>Cisco CCNA, routing and switching, network troubleshooting, technical support, computer operations</dd>
+        <dt>Frontend and mobile</dt><dd>React, React Native (Expo), Chrome extensions</dd>
+      </div>
+      <div>
+        <dt>Backend and data</dt><dd>Node.js, Express, REST APIs, JWT authentication, MongoDB</dd>
+        <dt>Tools and delivery</dt><dd>Git, GitHub, Render, cloud deployment, debugging</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <h2>Contact</h2>
+    <p>I am open to ICT, networking and junior development roles. The quickest way to reach me is by email.</p>
+    <ul>
+      <li><a href="mailto:shadracnyamweya@gmail.com">shadracnyamweya@gmail.com</a></li>
+      <li><a href="https://github.com/mindfultech001">github.com/mindfultech001</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 Shadrack Gichana Nyamweya</div></footer>
+</body>
+</html>
